@@ -30,3 +30,16 @@ def home_redirect(request):
 def home(request):
     return render(request, 'spa_app/home.html')
 
+def clients_page(request):
+    return render(request, 'spa_app/clients.html')
+
+def appointments_page(request):
+    # For now, let's use some dummy data
+    appointments = [
+        {'id': 1, 'client': 'John Doe', 'service': 'Massage', 'date': '2025-11-20', 'time': '10:00 AM'},
+        {'id': 2, 'client': 'Jane Smith', 'service': 'Facial', 'date': '2025-11-21', 'time': '2:00 PM'},
+        {'id': 3, 'client': 'Mark Lee', 'service': 'Nail Spa', 'date': '2025-11-22', 'time': '11:30 AM'},
+    ]
+    return render(request, 'spa_app/appointments.html', {'appointments': appointments})
+
+

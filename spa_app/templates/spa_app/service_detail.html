@@ -1,0 +1,11 @@
+{% extends "spa_app/base.html" %}
+{% block title %}{{ service.name }} - Wellness Spa{% endblock %}
+{% block header_title %}{{ service.name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>{{ service.name }}</h2>
+    <p><strong>Description:</strong> {{ service.description }}</p>
+    <p><strong>Price:</strong> ${{ service.price }}</p>
+</div>
+{% endblock %}

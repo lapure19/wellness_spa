@@ -15,13 +15,17 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
-from spa_app import views as spa_views
+from django.urls import path
+from spa_app import views   # import mo dito ang views ng spa_app
 
 urlpatterns = [
-         path('', spa_views.home_redirect),
-         path('', spa_views.home, name='home'),
-         path('admin/', admin.site.urls),
-         path('', include('spa_app.urls')),
+    path('admin/', admin.site.urls),
+    path('', views.login_view, name='home'),  # root URL
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('clients/', views.clients_page, name='clients'),
+    path('appointments/', views.appointments_page, name='appointments'),
 ]
+
 

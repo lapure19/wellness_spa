@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clients • Wellness Spa</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f6fb;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0d6efd;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .add-btn {
+            background: #0d6efd;
+            color: white;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .add-btn:hover {
+            background: #084dbf;
+        }
+
+        .search-input {
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <!-- Title + Add -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="page-title">Clients</h2>
+
+        <a href="#" class="btn add-btn">
+            <i class="bi bi-person-plus"></i> Add Client
+        </a>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="mb-3">
+        <form method="GET">
+            <input 
+                type="text" 
+                name="search" 
+                class="form-control search-input"
+                placeholder="Search clients by name, phone, or email..."
+            >
+        </form>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table class="table table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>#</th>
+                    <th>Full Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Last Visit</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- Sample data – replace with loop -->
+                <tr>
+                    <td>1</td>
+                    <td>Maria Santos</td>
+                    <td>09123456789</td>
+                    <td>maria@gmail.com</td>
+                    <td>Nov 10, 2025</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning">Edit</button>
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>John Cruz</td>
+                    <td>09998887777</td>
+                    <td>johncruz@gmail.com</td>
+                    <td>Oct 28, 2025</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning">Edit</button>
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Andrea Dizon</td>
+                    <td>09651234567</td>
+                    <td>andrea@gmail.com</td>
+                    <td>Oct 15, 2025</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning">Edit</button>
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </td>
+                </tr>
+
+                <!-- If you connect to DB:
+                {% for c in clients %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ c.name }}</td>
+                        <td>{{ c.phone }}</td>
+                        <td>{{ c.email }}</td>
+                        <td>{{ c.last_visit }}</td>
+                        <td>
+                            <a href="#" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="#" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
